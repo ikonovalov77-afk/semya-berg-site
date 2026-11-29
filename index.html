@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Семья Берг — Еврейская сага Владимира Голяховского | Интерактивный архив</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Декоративная текстура архивной бумаги и полотна (встроенный SVG фильтр/паттерн) -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <clipPath id="torn-card-top" clipPathUnits="objectBoundingBox">
+        <path d="M0,0.015 L0.04,0.004 L0.08,0.014 L0.13,0.002 L0.18,0.012 L0.24,0.003 L0.29,0.015 L0.35,0.004 L0.41,0.013 L0.47,0.001 L0.53,0.014 L0.59,0.004 L0.65,0.015 L0.71,0.002 L0.77,0.013 L0.83,0.003 L0.89,0.014 L0.95,0.003 L1,0.012 L1,0.988 L0.95,0.996 L0.89,0.985 L0.83,0.997 L0.77,0.987 L0.71,0.996 L0.65,0.986 L0.59,0.998 L0.53,0.985 L0.47,0.996 L0.41,0.986 L0.35,0.997 L0.29,0.987 L0.24,0.998 L0.18,0.986 L0.13,0.996 L0.08,0.987 L0.04,0.997 L0,0.986 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Липкая архивная панель управления -->
+  <nav class="archival-nav" id="archival-nav" aria-label="Навигация по архиву саги">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-seal" aria-hidden="true">Б·Г</span>
+        <span class="brand-text">Семья Берг</span>
+      </a>
+
+      <div class="nav-links" role="menubar">
+        <a href="#books" class="nav-link">4 книги</a>
+        <a href="#family" class="nav-link">Герои и древо</a>
+        <a href="#scrapbook" class="nav-link">Атмосфера и темы</a>
+        <a href="#history" class="nav-link">Прототипы</a>
+        <a href="#timeline" class="nav-link">Хроника</a>
+      </div>
+
+      <div class="nav-controls">
+        <div class="volume-pills" role="group" aria-label="Фильтр по тому">
+          <button type="button" class="pill-btn active" data-book-filter="all">Все 4 тома</button>
+          <button type="button" class="pill-btn" data-book-filter="book-1" title="Том I: Семья Берг">I</button>
+          <button type="button" class="pill-btn" data-book-filter="book-2" title="Том II: Чаша страдания">II</button>
+          <button type="button" class="pill-btn" data-book-filter="book-3" title="Том III: Крушение надежд">III</button>
+          <button type="button" class="pill-btn" data-book-filter="book-4" title="Том IV: Это Америка">IV</button>
+        </div>
+
+        <label class="search-wrap" aria-label="Поиск по архиву">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.8-3.8" />
+          </svg>
+          <input type="search" id="saga-search" placeholder="Найти героя, город, имя…" autocomplete="off" />
+        </label>
+
+        <button type="button" class="ctrl-btn" id="toggle-all-btn" data-expanded="false">
+          <span class="ctrl-icon" aria-hidden="true">❖</span>
+          <span class="ctrl-label">Раскрыть всё</span>
+        </button>
+
+        <button type="button" class="ctrl-btn spoiler-btn" id="spoiler-toggle-btn" aria-pressed="false" title="Спрятать развязки 3–4 томов под сургучной печатью">
+          <span class="spoiler-dot" aria-hidden="true"></span>
+          <span>Без спойлеров III–IV</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="page-canvas">
+    <!-- ШАПКА-СКРАПБУК В СТИЛЕ ИНДИГО И ЗОЛОТА -->
+    <header class="hero-scrapbook">
+      <div class="hero-backdrop-frame" aria-hidden="true">
+        <img src="assets/hero-panorama.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-bg-vignette"></div>
+      </div>
+
+      <div class="hero-grid">
+        <!-- Верхняя панорамная фотография в старинной резной раме -->
+        <div class="hero-collage-left">
+          <figure class="hero-banner-photo antique-hero-frame">
+            <span class="antique-frame-hanger" aria-hidden="true">
+              <svg viewBox="0 0 64 38" fill="none">
+                <circle cx="32" cy="14" r="10.5" stroke="#d9b366" stroke-width="3.2"/>
+                <circle cx="32" cy="14" r="10.5" stroke="#6c4d18" stroke-width="1"/>
+                <path d="M18 35 C22 25, 42 25, 46 35 Z" fill="#b78c3c" stroke="#5b3e11" stroke-width="1.3"/>
+                <circle cx="32" cy="29" r="3.2" fill="#f0d48f" stroke="#6c4d18" stroke-width="1"/>
+              </svg>
+            </span>
+
+            <!-- Четыре резных латунных уголка по углам рамы -->
+            <span class="frame-corner fc-tl" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M3 45 L3 10 C3 5, 5 3, 10 3 L45 3 L37 11 L15 11 C12 11, 11 12, 11 15 L11 37 Z" fill="#cfa453" stroke="#5c3e10" stroke-width="1.2"/>
+                <path d="M15 15 C23 15, 29 11, 33 7 M15 15 C15 23, 11 29, 7 33 M14 22 C20 22, 22 20, 22 14" stroke="#f6dfa0" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="9.5" cy="9.5" r="2.6" fill="#f7e2a8" stroke="#6a4915" stroke-width="1"/>
+              </svg>
+            </span>
+            <span class="frame-corner fc-tr" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M3 45 L3 10 C3 5, 5 3, 10 3 L45 3 L37 11 L15 11 C12 11, 11 12, 11 15 L11 37 Z" fill="#cfa453" stroke="#5c3e10" stroke-width="1.2"/>
+                <path d="M15 15 C23 15, 29 11, 33 7 M15 15 C15 23, 11 29, 7 33 M14 22 C20 22, 22 20, 22 14" stroke="#f6dfa0" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="9.5" cy="9.5" r="2.6" fill="#f7e2a8" stroke="#6a4915" stroke-width="1"/>
+              </svg>
+            </span>
+            <span class="frame-corner fc-bl" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M3 45 L3 10 C3 5, 5 3, 10 3 L45 3 L37 11 L15 11 C12 11, 11 12, 11 15 L11 37 Z" fill="#cfa453" stroke="#5c3e10" stroke-width="1.2"/>
+                <path d="M15 15 C23 15, 29 11, 33 7 M15 15 C15 23, 11 29, 7 33 M14 22 C20 22, 22 20, 22 14" stroke="#f6dfa0" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="9.5" cy="9.5" r="2.6" fill="#f7e2a8" stroke="#6a4915" stroke-width="1"/>
+              </svg>
+            </span>
+            <span class="frame-corner fc-br" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M3 45 L3 10 C3 5, 5 3, 10 3 L45 3 L37 11 L15 11 C12 11, 11 12, 11 15 L11 37 Z" fill="#cfa453" stroke="#5c3e10" stroke-width="1.2"/>
+                <path d="M15 15 C23 15, 29 11, 33 7 M15 15 C15 23, 11 29, 7 33 M14 22 C20 22, 22 20, 22 14" stroke="#f6dfa0" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="9.5" cy="9.5" r="2.6" fill="#f7e2a8" stroke="#6a4915" stroke-width="1"/>
+              </svg>
+            </span>
+
+            <div class="antique-passepartout">
+              <div class="antique-photo-window">
+                <img src="assets/scene-books-stack.jpg" alt="Четыре тома саги в тёмно-синем переплёте с золотым тиснением, часы и перевязанные письма" />
+              </div>
+              <figcaption class="antique-brass-plaque">
+                <span>Издание 2009–2013 · 4 тома · Рыбинск — Москва — Нью-Йорк</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <div class="wax-medallion" aria-hidden="true">
+            <div class="wax-inner">
+              <span>1914</span>
+              <small>—</small>
+              <span>1990-е</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Центральный пергаментный лист заголовка -->
+        <section class="hero-parchment-folio">
+          <div class="folio-corner tl" aria-hidden="true"></div>
+          <div class="folio-corner tr" aria-hidden="true"></div>
+          <div class="folio-corner bl" aria-hidden="true"></div>
+          <div class="folio-corner br" aria-hidden="true"></div>
+
+          <p class="archival-code">АРХИВНОЕ ДОСЬЕ · РОМАН-ИСТОРИЯ</p>
+
+          <div class="ribbon-banner ribbon-hero">
+            <span>ВЛАДИМИР ГОЛЯХОВСКИЙ</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-over">Еврейская сага</span>
+            <span class="title-main">Семья Берг</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Четыре книги о судьбе одной обрусевшей еврейской семьи и её окружения — от дореволюционного Рыбинска, Гражданской войны и сталинской Москвы до оттепели, самиздата и эмиграции в Америку.
+          </p>
+
+          <!-- Встроенная раскрывающаяся карточка прямо в обложке -->
+          <article class="expand-card hero-note-card" data-card-id="hero-author-note" data-books="book-1 book-2 book-3 book-4" data-expanded="true">
+            <button type="button" class="expand-trigger" aria-expanded="true">
+              <span class="trigger-badge">От автора · Ключ к саге</span>
+              <span class="trigger-title">Почему в этой саге вымышленны только Берги?</span>
+              <span class="trigger-action">
+                <span class="action-text" data-open-label="Раскрыть" data-close-label="Свернуть">Свернуть</span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="expand-body">
+              <div class="expand-body-inner">
+                <div class="hero-note-split">
+                  <figure class="card-inset-photo">
+                    <img src="assets/scene-moscow-conservatory.jpg" alt="Старая Москва, Большой зал Консерватории — место встреч героев саги" />
+                    <figcaption>Москва 1930–1940-х · Консерватория</figcaption>
+                  </figure>
+                  <div>
+                    <blockquote class="parchment-quote">
+                      «Семья Берг — Павел, Мария и дочь их Лиля — единственные вымышленные персонажи романа. Всё остальное — и люди, и события — реально и отражает историческую правду…»
+                    </blockquote>
+                    <p class="note-comment">
+                      Нажмите на любую карточку ниже, чтобы раскрыть архивные листы томов, личные дела героев, родословную связь Бергов и Гинзбургов, хронику эпохи и прототипов.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="hero-cta-row">
+            <a href="#books" class="gold-btn primary">Открыть 4 тома саги</a>
+            <a href="#family" class="gold-btn secondary">Родословная и герои</a>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <!-- СТАТУС ФИЛЬТРА / ПОИСКА (появляется при активном фильтре) -->
+    <div id="filter-banner" class="filter-banner hidden" role="status">
+      <span id="filter-banner-text"></span>
+      <button type="button" id="reset-filters-btn" class="reset-filter-link">Сбросить фильтр ✕</button>
+    </div>
+
+    <!-- РАЗДЕЛ 1: ЧЕТЫРЕ КНИГИ САГИ -->
+    <section id="books" class="saga-section">
+      <div class="section-header">
+        <div class="ribbon-banner">
+          <span>ЧЕТЫРЕ ТОМА ТЕТРАЛОГИИ</span>
+        </div>
+        <p class="section-lead">
+          Нажмите на любой том, чтобы развернуть полное архивное досье: сюжет, знаковые главы, эпиграф и исторический фон.
+        </p>
+        <div class="section-actions">
+          <button type="button" class="mini-action-btn" data-section-toggle="books" data-state="closed">Раскрыть все 4 тома</button>
+        </div>
+      </div>
+
+      <div id="books-grid" class="books-grid"></div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: РОДОСЛОВНАЯ И РАСКРЫВАЮЩИЕСЯ КАРТОЧКИ ГЕРОЕВ -->
+    <section id="family" class="saga-section">
+      <div class="section-header">
+        <div class="ribbon-banner">
+          <span>ГЛАВНЫЕ ГЕРОИ И РОДОСЛОВНАЯ</span>
+        </div>
+        <p class="section-lead">
+          Две переплетённые ветви из Рыбинска — Берги и Гинзбурги — и их близкий круг. Нажмите на имя в схеме или на портрет, чтобы открыть личное дело.
+        </p>
+      </div>
+
+      <!-- Интерактивное раскрывающееся семейное древо -->
+      <article class="expand-card lineage-card" data-section="characters" data-card-id="lineage-tree" data-books="book-1 book-2 book-3 book-4" data-expanded="true" aria-label="Интерактивная схема связей семей Берг и Гинзбург">
+        <button type="button" class="expand-trigger lineage-trigger" aria-expanded="true">
+          <div class="lineage-head-row">
+            <img class="timeline-thumb" src="assets/hero-panorama.jpg" alt="Семейный архив Бергов и Гинзбургов" />
+            <div class="lineage-head-text">
+              <span class="archival-code">СХЕМА № 02 · ДВЕ ВЕТВИ ОДНОГО РОДА (РЫБИНСК → МОСКВА → НЬЮ-ЙОРК)</span>
+              <div class="lineage-title-line">Родословное древо: Берги, Гинзбурги и близкий круг</div>
+              <span class="lineage-hint">Нажмите на портрет в схеме, чтобы раскрыть карточку героя прямо здесь или перейти к полному делу</span>
+            </div>
+            <span class="trigger-action">
+              <span class="action-text" data-open-label="Открыть схему" data-close-label="Свернуть схему">Свернуть схему</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </div>
+        </button>
+
+        <div class="expand-body">
+          <div class="expand-body-inner lineage-body-inner">
+            <div class="tree-layout">
+              <div class="tree-branch branch-berg">
+                <div class="branch-title">Ветвь Берг</div>
+                <div class="tree-pair">
+                  <button type="button" class="tree-node" data-tree-char="pavel">
+                    <img class="tree-node-avatar" src="assets/portrait-pavel.jpg" alt="Павел Берг" />
+                    <strong>Павел Берг</strong>
+                    <small>Пинкус · историк</small>
+                  </button>
+                  <span class="tree-union" title="Первый брак">×</span>
+                  <button type="button" class="tree-node" data-tree-char="maria">
+                    <img class="tree-node-avatar" src="assets/portrait-maria.jpg" alt="Мария Берг" />
+                    <strong>Мария Берг</strong>
+                    <small>Маша · врач</small>
+                  </button>
+                </div>
+                <div class="tree-stem" aria-hidden="true">↓</div>
+                <div class="tree-single">
+                  <button type="button" class="tree-node highlight-node" data-tree-char="lilya">
+                    <img class="tree-node-avatar" src="assets/portrait-lilya.jpg" alt="Лиля Берг" />
+                    <strong>Лиля Берг</strong>
+                    <small>хирург-ортопед</small>
+                  </button>
+                  <span class="tree-relation">1-й брак: <button type="button" class="inline-node-link" data-tree-char="vlatko">Влатко Аджей</button> (сын Лёшка)</span>
+                </div>
+              </div>
+
+              <div class="tree-bridge" aria-label="Связь двух ветвей">
+                <div class="bridge-line">
+                  <span class="bridge-tag">Двоюродные братья из Рыбинска</span>
+                  <span class="bridge-arrow">◄────────►</span>
+                </div>
+                <div class="bridge-marriages">
+                  <button type="button" class="marriage-chip union-btn" data-tree-union="pavel-avgusta">В старости: Павел + Августа ▾</button>
+                  <button type="button" class="marriage-chip gold-chip union-btn" data-tree-union="lilya-alesha">Сквозной союз: Лиля + Алёша ▾</button>
+                </div>
+              </div>
+
+              <div class="tree-branch branch-ginzburg">
+                <div class="branch-title">Ветвь Гинзбург</div>
+                <div class="tree-pair">
+                  <button type="button" class="tree-node" data-tree-char="semyon">
+                    <img class="tree-node-avatar" src="assets/portrait-semyon.jpg" alt="Семён Гинзбург" />
+                    <strong>Семён Гинзбург</strong>
+                    <small>Шлома · министр</small>
+                  </button>
+                  <span class="tree-union" title="Первый брак">×</span>
+                  <button type="button" class="tree-node" data-tree-char="avgusta">
+                    <img class="tree-node-avatar" src="assets/portrait-avgusta.jpg" alt="Августа" />
+                    <strong>Августа</strong>
+                    <small>Авочка · матриарх</small>
+                  </button>
+                </div>
+                <div class="tree-stem" aria-hidden="true">↓</div>
+                <div class="tree-single">
+                  <button type="button" class="tree-node highlight-node" data-tree-char="alesha">
+                    <img class="tree-node-avatar" src="assets/portrait-alesha.jpg" alt="Алёша Гинзбург" />
+                    <strong>Алёша Гинзбург</strong>
+                    <small>поэт · автор «Еврейской саги»</small>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tree-circle-row">
+              <span class="circle-label">Близкий круг и сквозные судьбы:</span>
+              <button type="button" class="tree-node small-node" data-tree-char="sasha">
+                <img class="tree-node-avatar small-avatar" src="assets/portrait-sasha.jpg" alt="Саша Фисатов" />
+                <span>Саша Фисатов <small>(Воркута, Чистополь)</small></span>
+              </button>
+              <button type="button" class="tree-node small-node" data-tree-char="zika">
+                <img class="tree-node-avatar small-avatar" src="assets/portrait-zika.jpg" alt="Зика Глик" />
+                <span>Зика Глик <small>(Освенцим, Нью-Йорк)</small></span>
+              </button>
+              <button type="button" class="tree-node small-node" data-tree-char="monya">
+                <img class="tree-node-avatar small-avatar" src="assets/portrait-monya.jpg" alt="Моня Гендель" />
+                <span>Моня Гендель <small>(московский друг)</small></span>
+              </button>
+              <button type="button" class="tree-node small-node" data-tree-char="vlatko">
+                <img class="tree-node-avatar small-avatar" src="assets/portrait-vlatko.jpg" alt="Влатко Аджей" />
+                <span>Влатко Аджей <small>(Албания)</small></span>
+              </button>
+            </div>
+
+            <!-- Раскрывающийся лист предпросмотра прямо внутри родословной -->
+            <div id="tree-inline-dossier" class="tree-inline-dossier" data-open="false" aria-live="polite">
+              <div class="tree-inline-inner" id="tree-inline-content"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-actions">
+        <button type="button" class="mini-action-btn" data-section-toggle="characters" data-state="closed">Раскрыть все личные дела</button>
+      </div>
+
+      <div id="characters-grid" class="characters-grid"></div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: АТМОСФЕРА И ТЕМЫ (СКРАПБУК-КОЛЛАЖ В СТИЛЕ ОБРАЗЦА) -->
+    <section id="scrapbook" class="saga-section scrapbook-collage-section">
+      <div class="section-header">
+        <div class="ribbon-banner">
+          <span>АТМОСФЕРА, ГОРОДА И ТЕМЫ САГИ</span>
+        </div>
+        <p class="section-lead">
+          Визуальная памятка эпох саги — каждая строка раскрывается в живую зарисовку из мира книги.
+        </p>
+      </div>
+
+      <div class="collage-stage">
+        <!-- Верхняя лента винтажных открыток с маршрутом саги -->
+        <div class="postcard-gallery-row">
+          <figure class="collage-postcard postcard-left tilt-left">
+            <span class="brass-clip" aria-hidden="true"></span>
+            <img src="assets/scene-rybinsk-moscow.jpg" alt="Волжская пристань в Рыбинске и старая булыжная улица Москвы" />
+            <figcaption>Волга · Рыбинск · Старая Москва (1914–1950-е)</figcaption>
+          </figure>
+
+          <div class="route-stamp-bridge" aria-hidden="true">
+            <span class="route-code">МАРШРУТ ЭПОХИ</span>
+            <span class="route-cities">Рыбинск ── Москва ── Курган ── Тирана ── Нью-Йорк</span>
+          </div>
+
+          <figure class="collage-postcard postcard-right tilt-right">
+            <span class="brass-clip" aria-hidden="true"></span>
+            <img src="assets/scene-ny-emigration.jpg" alt="Вечерний Нью-Йорк у Манхэттенского моста со старым чемоданом эмигранта" />
+            <figcaption>Нью-Йорк · Ветер свободы (1978–1990-е)</figcaption>
+          </figure>
+        </div>
+
+        <!-- Два центральных пергаментных листа -->
+        <div class="collage-columns">
+          <div class="parchment-sheet sheet-atmosphere">
+            <div class="ribbon-banner ribbon-small">
+              <span>АТМОСФЕРА И ГЕОГРАФИЯ</span>
+            </div>
+            <div id="atmosphere-list" class="accordion-stack"></div>
+          </div>
+
+          <div class="parchment-sheet sheet-themes">
+            <div class="ribbon-banner ribbon-small">
+              <span>ТЕМЫ И ПОЧЕМУ ЧИТАТЬ</span>
+            </div>
+            <div id="themes-list" class="accordion-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: РЕАЛЬНЫЕ ЛЮДИ НА СТРАНИЦАХ САГИ И ОБ АВТОРЕ -->
+    <section id="history" class="saga-section">
+      <div class="section-header">
+        <div class="ribbon-banner">
+          <span>РЕАЛЬНЫЕ ЛИЧНОСТИ И АВТОР САГИ</span>
+        </div>
+        <p class="section-lead">
+          Рядом с вымышленными Бергами в романе действуют подлинные люди XX века — учёные, артисты, врачи, диссиденты и праведники.
+        </p>
+        <div class="section-actions">
+          <button type="button" class="mini-action-btn" data-section-toggle="history" data-state="closed">Раскрыть все исторические справки</button>
+        </div>
+      </div>
+
+      <div id="history-grid" class="history-grid"></div>
+    </section>
+
+    <!-- РАЗДЕЛ 5: ХРОНИКА СТОЛЕТИЯ -->
+    <section id="timeline" class="saga-section">
+      <div class="section-header">
+        <div class="ribbon-banner">
+          <span>ХРОНИКА СТОЛЕТИЯ · 1914–1990-е</span>
+        </div>
+        <p class="section-lead">
+          Двойная лента времени: как большая история страны отзывалась в доме на Погодинской, в лагерях и за океаном.
+        </p>
+        <div class="section-actions">
+          <button type="button" class="mini-action-btn" data-section-toggle="timeline" data-state="closed">Раскрыть всю хронику</button>
+        </div>
+      </div>
+
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+  </main>
+
+  <footer class="archive-footer">
+    <div class="footer-inner">
+      <div class="footer-crest">Б · Г</div>
+      <h2 class="footer-title">«Еврейская сага» · Семейный архив</h2>
+      <p class="footer-meta">
+        По тетралогии Владимира Юльевича Голяховского: «Семья Берг» (2009), «Чаша страдания» (2009), «Крушение надежд» (2011), «Это Америка» (2013), издательство «Захаров».
+      </p>
+      <div class="footer-links">
+        <a href="#top">К обложке архива ↑</a>
+        <button type="button" id="footer-expand-btn" class="footer-btn">Раскрыть все карточки</button>
+        <button type="button" id="footer-collapse-btn" class="footer-btn">Свернуть все карточки</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
